@@ -33,6 +33,8 @@ The code refuses any model address that is not on this machine. ComfyUI starts w
    Instagram, Threads and TikTok download media by URL, so Postiz needs a public https address. Meta, TikTok and YouTube also review new apps before they allow public posts; until then TikTok and YouTube posts may stay private.
 4. **Run it.** `deploy/install_service.sh` runs the bot in the background and after reboots.
 
+5. **Automatic updates.** `deploy/install_auto_update.sh` checks GitHub every minute and installs new commits from `main`. The tests run first, it waits for drafts and posts in progress, and it returns to the previous version if the bot does not come back. Results appear in the studio channel. Anyone who can push to `main` can run code on this machine, so limit who has write access. Edit `config.yaml` through git too: uncommitted edits here pause updates. Logs: `journalctl --user -u gradmate-update`.
+
 New machine: `scripts/setup.sh`.
 
 ## Using it
