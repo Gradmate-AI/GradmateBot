@@ -1,0 +1,16 @@
+discord.py
+httpx
+pyyaml
+python-dotenv
+playwright
+pillow
+imageio-ffmpeg
+kokoro-onnx
+soundfile
+numpy
+faster-whisper
+nltk
+ddgs
+trafilatura
+pytest
+fonttools

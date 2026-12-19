@@ -1,0 +1,49 @@
+timezone: Asia/Dhaka
+site: https://gradmate.ai
+
+llm:
+  url: http://127.0.0.1:11434
+  model: qwen3:30b-a3b-q8_0
+comfy:
+  url: http://127.0.0.1:8188
+  autostart: true
+voice: af_heart          # any Kokoro voice, e.g. am_michael, bf_emma
+
+# When the bot makes drafts. Each draft lands in Discord and waits for approval.
+# format: video | image
+schedule:
+  daily:
+    - {at: "07:00", kind: assistantship, format: image}
+    - {at: "07:10", kind: vocabulary, format: video}
+  weekly:
+    - {day: mon, at: "07:40", kind: immigration, format: image}
+    - {day: tue, at: "07:40", kind: tip, format: image}
+    - {day: wed, at: "07:40", kind: mentor, format: image}
+    - {day: thu, at: "07:40", kind: deadlines, format: image}
+    - {day: fri, at: "07:40", kind: relatable, format: video}
+    - {day: sat, at: "07:40", kind: roundup, format: video}
+    - {day: sun, at: "07:40", kind: quiz, format: image}
+    - {day: wed, at: "07:50", kind: ad, format: video}
+
+report_at: "09:00"                    # daily update
+clip_request: {day: thu, at: "18:00"} # weekly "send me video clips"
+
+# Approved posts go out at the next free slot unless you pick another time.
+posting_slots: ["12:30", "18:30", "21:00"]
+
+# Kinds that may publish without a human. Empty = everything needs approval.
+# Can be changed from Discord. never_autopilot always wins.
+autopilot: []
+never_autopilot: [immigration, mentor, clip, ad]
+
+# Extra assistantship discovery beyond gradmate.ai (plain web search, read by the local model).
+web_search:
+  enabled: true
+  queries:
+    - "fully funded PhD position 2027 stipend tuition waiver graduate research assistantship apply"
+    - "graduate teaching assistantship fall 2027 tuition waiver stipend international students"
+    - "funded MS thesis graduate research assistantship fall 2027 professor hiring"
+
+privacy:            # visibility used when publishing
+  youtube: public   # public | unlisted | private
+  tiktok: PUBLIC_TO_EVERYONE

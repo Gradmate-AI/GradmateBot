@@ -1,0 +1,12 @@
+.env
+.venv/
+vendor/
+data/
+models/
+VideoEditor.zip
+VideoEditor/
+__pycache__/
+*.pyc
+
+Screenshot*.png
+.pytest_cache/
